@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Rose Day Akki 🌹</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  background: white;
+  padding: 30px 20px;
+  border-radius: 20px;
+  text-align: center;
+  width: 90%;
+  max-width: 350px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+h1 {
+  color: #e63946;
+  font-size: 26px;
+}
+
+p {
+  font-size: 16px;
+  margin-bottom: 25px;
+}
+
+.buttons {
+  position: relative;
+  height: 60px;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 16px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  position: absolute;
+  transition: 0.3s ease;
+}
+
+#yes {
+  background: #ff4d6d;
+  color: white;
+  left: 10%;
+}
+
+#no {
+  background: #adb5bd;
+  left: 55%;
+}
+
+.success {
+  display: none;
+  font-size: 18px;
+  color: #e63946;
+}
+
+/* Falling roses */
+.rose {
+  position: fixed;
+  top: -50px;
+  font-size: 24px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+/* Confetti canvas */
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="container">
+  <h1>Happy Rose Day 🌹</h1>
+  <p>
+    Vanshika ❤️<br>
+    My Akki,<br>
+    Will you accept this rose and be my Valentine?
+  </p>
+
+  <div class="buttons">
+    <button id="yes">YES 💖</button>
+    <button id="no">NO 😤</button>
+  </div>
+
+  <div class="success">
+    🎉 YAYYYY AKKI 🎉<br><br>
+    You’re my forever rose 🌹<br>
+    I love you ❤️
+  </div>
+</div>
+
+<!-- Romantic music -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_4c1b6c3c58.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* Start music on first touch (mobile safe) */
+document.body.addEventListener("click", () => {
+  document.getElementById("music").play();
+}, { once: true });
+
+/* Falling roses */
+function createRose() {
+  const rose = document.createElement("div");
+  rose.className = "rose";
+  rose.innerHTML = "🌹";
+  rose.style.left = Math.random() * 100 + "vw";
+  rose.style.animationDuration = (3 + Math.random() * 3) + "s";
+  document.body.appendChild(rose);
+
+  setTimeout(() => rose.remove(), 6000);
+}
+setInterval(createRose, 500);
+
+/* NO button shrinks */
+const noBtn = document.getElementById("no");
+let scale = 1;
+
+noBtn.addEventListener("click", () => {
+  scale -= 0.15;
+  if (scale <= 0.3) {
+    noBtn.style.display = "none";
+  } else {
+    noBtn.style.transform = `scale(${scale})`;
+  }
+});
+
+/* YES button */
+const yesBtn = document.getElementById("yes");
+const success = document.querySelector(".success");
+const buttons = document.querySelector(".buttons");
+
+yesBtn.addEventListener("click", () => {
+  buttons.style.display = "none";
+  success.style.display = "block";
+  startConfetti();
+});
+
+/* Confetti */
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let confetti = [];
+
+function startConfetti() {
+  for (let i = 0; i < 150; i++) {
+    confetti.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 6 + 4,
+      d: Math.random() * 10,
+      color: `hsl(${Math.random() * 360}, 100%, 50%)`
+    });
+  }
+  animateConfetti();
+}
+
+function animateConfetti() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  confetti.forEach(c => {
+    ctx.beginPath();
+    ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+    ctx.fillStyle = c.color;
+    ctx.fill();
+    c.y += c.d;
+    if (c.y > canvas.height) c.y = 0;
+  });
+  requestAnimationFrame(animateConfetti);
+}
+</script>
+
+</body>
+</html>
